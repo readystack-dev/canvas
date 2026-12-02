@@ -9,7 +9,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs --mount=type=bind,so
     dpkg --configure -a && bad= && for d in "$@"; do p=$(dpkg-deb -f "$d" Package) v=$(dpkg-deb -f "$d" Version); \
       case "$(dpkg-query -W -f='${Version} ${db:Status-Abbrev}' "$p" 2>/dev/null)" in "$v ii"*) ;; *) bad="$bad $p=$v" ;; esac; done && \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; }
-ARG SOURCE_DATE_EPOCH=1795672787
+ARG SOURCE_DATE_EPOCH=1796162373
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 COPY vendored/ruby/ /tmp/ruby/
 RUN cd /tmp/ruby && echo 'd0d3bf3dd8c224a3c3b7ecd816a0f1b2cbcf4f87b5afcbdbe91d3fef177f351a  ruby-3.4.13.tar.gz' | sha256sum -c - && \
@@ -41,7 +41,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; } && \
     rm -rf /var/lib/apt/lists/* \
            /var/log/dpkg.log /var/log/alternatives.log /var/log/apt /var/cache/ldconfig/aux-cache /var/cache/fontconfig
-ARG SOURCE_DATE_EPOCH=1795672787
+ARG SOURCE_DATE_EPOCH=1796162373
 RUN groupadd -g 9999 canvas && useradd -u 9999 -g canvas -s /bin/sh -d /home/canvas -m canvas && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
     sed -ri "s/^([^:]*:[^:]*):[0-9]*:/\1:$((SOURCE_DATE_EPOCH/86400)):/" /etc/shadow && \
@@ -77,15 +77,19 @@ RUN ln -sf /dev/stdout /usr/src/app/log/production.log && ln -sf /dev/stdout /us
     ruby --version | grep -qF 'ruby 3.4.13'
 LABEL org.opencontainers.image.title="Canvas LMS"
 LABEL org.opencontainers.image.description="Canvas LMS built from source on Ubuntu 24.04: non-root Puma web server; the same image runs the delayed_job worker; needs PostgreSQL and Redis"
-LABEL org.opencontainers.image.version="2026-05-20.143-CE-ubuntu24.04-r10"
+LABEL org.opencontainers.image.version="2026-05-20.143-CE-ubuntu24.04-r11"
 LABEL org.opencontainers.image.revision="2e2b4a46d08e32667d4845f7b78e1214250345d3"
 LABEL org.opencontainers.image.licenses="AGPL-3.0-only"
-LABEL org.opencontainers.image.source="https://github.com/instructure/canvas-lms"
+LABEL org.opencontainers.image.source="https://github.com/readystack-dev/canvas"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 LABEL readystack.product="canvas"
 LABEL readystack.edition="CE"
 LABEL readystack.build_method="source-rebuild-ruby"
 LABEL com.readystack.license.disclosure="This image includes Canvas LMS (https://github.com/instructure/canvas-lms), licensed under AGPL-3.0, built from upstream's tag release/2026-05-20.143 (upstream publishes no GA release tags after v5.14.2). Modifications: one line of Gemfile.d/app.rb allows css_parser 3.x (~> 3.3 instead of ~> 2.0) for GHSA-9pmc-p236-855h; full diff at https://readystack.dev/source/canvas/2026-05-20.143/canvas-2026-05-20.143-readystack.patch. Removed from the image (present in the upstream tag): spec/, .github/ and the JavaScript workspace package.json files (the JavaScript is precompiled into public/dist). Added: configuration files that read the environment. Other security patches are applied only via vendored updates to upstream-published RubyGems and apt dependencies (unmodified; gepub from its upstream repository at commit f0647345). ReadyStack license holders have access to the image build recipe and patched-package manifest on request via contact@readystack.dev."
+LABEL readystack.upstream.source="https://github.com/instructure/canvas-lms"
+LABEL org.opencontainers.image.url="https://readystack.dev/products/canvas"
+LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/canvas#readme"
+LABEL org.opencontainers.image.authors="ReadyStack <contact@readystack.dev>"
 HEALTHCHECK --interval=15s --timeout=30s --start-period=1800s \
   CMD curl -fsS -o /dev/null http://127.0.0.1:3000/health_check || exit 1
 USER canvas
