@@ -42,7 +42,7 @@
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1327,
+  "chain_id": 1389,
   "dep_bumps": [
     {
       "level": "major",
@@ -172,7 +172,7 @@
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -263,9 +263,9 @@
       "sha256": "d0d3bf3dd8c224a3c3b7ecd816a0f1b2cbcf4f87b5afcbdbe91d3fef177f351a",
       "version": "3.4.13"
     },
-    "source_date_epoch": 1796162373,
+    "source_date_epoch": 1796190598,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 2026-05-20.143-CE-ubuntu24.04-r11 was cut (2026-12-01T21:59:33Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 2e2b4a46d08e, dated 2026-04-30T13:50:04Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 2026-05-20.143-CE-ubuntu24.04-r12 was cut (2026-12-02T05:49:58Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 2e2b4a46d08e, dated 2026-04-30T13:50:04Z (source.commit_epoch).",
     "source_prep": [
       "sed -i 's/^gem \"css_parser\", \"~> 2.0\"$/gem \"css_parser\", \"~> 3.3\"/' Gemfile.d/app.rb && grep -qx 'gem \"css_parser\", \"~> 3.3\"' Gemfile.d/app.rb",
       "ruby -rbundler -e 'Bundler::Plugin.gemfile_install(Bundler.default_gemfile)' && grep -q '/usr/src/app/vendor/gems/bundler-multilock' .bundle/plugin/index"

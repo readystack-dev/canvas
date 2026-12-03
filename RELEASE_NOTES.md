@@ -1,15 +1,15 @@
-# Canvas LMS 2026-05-20.143 — ReadyStack release `2026-05-20.143-CE-ubuntu24.04-r11`
+# Canvas LMS 2026-05-20.143 — ReadyStack release `2026-05-20.143-CE-ubuntu24.04-r12`
 
-Generated 2026-12-02 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
+Generated 2026-12-03 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
 
 ## Release
 
-- **Image:** `readystack/canvas:2026-05-20.143-CE-ubuntu24.04-r11` (linux/amd64). Index digest `sha256:6ae31cfeebb81abb0bfd37c83f6a4c795ee5c4f5d6fac83958f43d007e0b2098` [`docs/provenance/LOCKED_DIGEST.txt`].
-- **Image manifest digest:** `sha256:dfc40dd71c85515d74ff0b16870bc5163557cf90d956df0d419c8eceffd06fdb` [`TARGET_DIGEST.txt`].
+- **Image:** `readystack/canvas:2026-05-20.143-CE-ubuntu24.04-r12` (linux/amd64). Index digest `sha256:34f206e5b78f1c6cbaabf19d657204dfdf595d0f30aed3fae13802c1dca168b0` [`docs/provenance/LOCKED_DIGEST.txt`].
+- **Image manifest digest:** `sha256:773b92658f4dfcde63387c5b432dfc9ba7c4317bc740f9430babc2f44bed15b1` [`TARGET_DIGEST.txt`].
 - **Upstream:** Canvas LMS 2026-05-20.143 built from source at `release/2026-05-20.143` of https://github.com/instructure/canvas-lms — upstream notes: https://github.com/instructure/canvas-lms/releases/tag/release/2026-05-20.143 [`docs/provenance/BUILD_RECIPE.json`].
 - **Base image:** `ubuntu:24.04`; runtime user `canvas`.
 - **Build:** `source-rebuild-ruby`, compiled offline with `--network=none`.
-- **Supersedes:** ReadyStack release `2026-05-20.143-CE-ubuntu24.04-r10`.
+- **Supersedes:** ReadyStack release `2026-05-20.143-CE-ubuntu24.04-r11`.
 
 ## What changed in this release
 
@@ -39,13 +39,13 @@ Generated 2026-12-02 from this release's build records and strategy. Statements 
   - `rack` at least `3.2.8` (shipped: `3.2.9`)
   - `msgpack` at least `1.8.7` (shipped: `1.8.7`)
   - `websocket-extensions` at least `0.2.0` (shipped: `0.3.0`)
-- Canvas LMS 2026-05-20.143 is unchanged from the release this supersedes (2026-05-20.143-CE-ubuntu24.04-r10); this release rebuilds it. Changes: websocket-driver moves from 0.8.2 to 0.9.1 (GHSA-5qm2-87xf-x3ff, GHSA-7c6x-34q5-4g2j, GHSA-pf93-24xc-xgxc); websocket-extensions moves from 0.1.5 to 0.2.0 (GHSA-5qm2-87xf-x3ff). Settings, ports and data volumes are those of 2026-05-20.143-CE-ubuntu24.04-r10: replace the container with this image on the same volumes.
+- Canvas LMS 2026-05-20.143 is unchanged from the release this supersedes (2026-05-20.143-CE-ubuntu24.04-r11); this release rebuilds it. Changes: the image is rebuilt on the current ubuntu:24.04 image (sha256:261d8cb462e9…), which its maintainers updated after 2026-05-20.143-CE-ubuntu24.04-r11 was built on sha256:9c7f200c07e3…. Settings, ports and data volumes are those of 2026-05-20.143-CE-ubuntu24.04-r11: replace the container with this image on the same volumes.
 
-## Security status at release (measured 2026-12-02)
+## Security status at release (measured 2026-12-03)
 
 - **Docker Scout:** 0 fixable critical/high vulnerabilities; runs as `canvas` (non-root); SBOM + provenance attestations present (SPDX SBOM + SLSA v1) [`docs/provenance/SCOUT_VERDICT.json`].
 - **OSV cross-check:** no fixable critical/high vulnerability beyond Docker Scout's findings.
-- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/canvas:2026-05-20.143-CE-ubuntu24.04-r11` (signatures are recorded in the public Sigstore transparency log).
+- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/canvas:2026-05-20.143-CE-ubuntu24.04-r12` (signatures are recorded in the public Sigstore transparency log).
 - **ReadyStack release check at release:** passed (ReadyStack's own test, not a Docker Scout grade). Vulnerabilities are disclosed every day and the image never changes, so it is re-checked daily, beside Docker Scout's own dated grade, at https://readystack.dev/queue.
 - **Before exposing this service:** CANVAS_ENCRYPTION_KEY encrypts the secrets Canvas stores (for example authentication-provider and LTI credentials): set a random value of 20 or more characters before the first start, keep it, and never change it once data exists.
 - **Before exposing this service:** The Canvas session cookie is marked Secure (upstream's production setting): browsers keep it only over HTTPS or on localhost, so serve Canvas through a TLS reverse proxy and set CANVAS_SSL=true with your public host name in CANVAS_DOMAIN.
@@ -53,7 +53,7 @@ Generated 2026-12-02 from this release's build records and strategy. Statements 
 
 ## Reproducibility
 
-Rebuilds offline from this archive to the identical image digest `sha256:dfc40dd71c85515d74ff0b16870bc5163557cf90d956df0d419c8eceffd06fdb`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
+Rebuilds offline from this archive to the identical image digest `sha256:773b92658f4dfcde63387c5b432dfc9ba7c4317bc740f9430babc2f44bed15b1`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
 
 ## Validation
 
@@ -63,14 +63,14 @@ Rebuilds offline from this archive to the identical image digest `sha256:dfc40dd
 
 ## Known issues
 
-- None found (reviewed by held semantic review (Claude) on 2026-12-02).
+- None found (reviewed by held semantic review (Claude) on 2026-12-03).
 
 ## Verify this archive
 
 ```
 sha256sum -c CHECKSUMS.sha256
 ./BUILD_OFFLINE.sh && ./VERIFY_OFFLINE.sh --online
-cosign verify --key https://readystack.dev/keys/cosign.pub readystack/canvas:2026-05-20.143-CE-ubuntu24.04-r11
+cosign verify --key https://readystack.dev/keys/cosign.pub readystack/canvas:2026-05-20.143-CE-ubuntu24.04-r12
 ```
 
 ReadyStack records every signature in the public Sigstore transparency log (Rekor), so the command needs no extra flags.

@@ -1,4 +1,4 @@
-# Provenance — Canvas LMS (`2026-05-20.143-CE-ubuntu24.04-r11`)
+# Provenance — Canvas LMS (`2026-05-20.143-CE-ubuntu24.04-r12`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,18 +13,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-ruby`; base image `ubuntu:24.04`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1796162373` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1796190598` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/canvas:2026-05-20.143-CE-ubuntu24.04-r11` — index digest `sha256:6ae31cfeebb81abb0bfd37c83f6a4c795ee5c4f5d6fac83958f43d007e0b2098` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:dfc40dd71c85515d74ff0b16870bc5163557cf90d956df0d419c8eceffd06fdb` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/canvas:2026-05-20.143-CE-ubuntu24.04-r12` — index digest `sha256:34f206e5b78f1c6cbaabf19d657204dfdf595d0f30aed3fae13802c1dca168b0` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:773b92658f4dfcde63387c5b432dfc9ba7c4317bc740f9430babc2f44bed15b1` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/canvas:2026-05-20.143-CE-ubuntu24.04-r11`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/canvas:2026-05-20.143-CE-ubuntu24.04-r12`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-canvas-2026-05-20.143-CE-ubuntu24.04-r11.trail.json`, published beside this archive and signed with the release key (`ReadyStack-canvas-2026-05-20.143-CE-ubuntu24.04-r11.trail.json.sigstore`), and readable at https://readystack.dev/products/canvas/trail/2026-05-20.143-CE-ubuntu24.04-r11.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-canvas-2026-05-20.143-CE-ubuntu24.04-r12.trail.json`, published beside this archive and signed with the release key (`ReadyStack-canvas-2026-05-20.143-CE-ubuntu24.04-r12.trail.json.sigstore`), and readable at https://readystack.dev/products/canvas/trail/2026-05-20.143-CE-ubuntu24.04-r12.
 

@@ -1,7 +1,7 @@
 # GENERATED L-009 hermetic Ruby build (--network=none, SBOM+SLSA-attestation-producing).
 # Compiles CRuby 3.4.13 from the vendored ruby-lang.org tarball and the native gems from vendor/cache, then
 # copies Ruby + the installed bundle onto the pinned base with only runtime debs: no compiler, headers or Node.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS rubybuild
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rubybuild
 ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 BUNDLE_LOCKFILE=Gemfile.lock CANVAS_PINNED_GITHUB_GEMS=skoji/gepub:f0647345b806d993c2e59a84b490fdcb21979dec
 RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs --mount=type=bind,source=vendored/build-debs,target=/tmp/bdebs \
     set --; for f in /tmp/debs/*.deb /tmp/bdebs/*.deb; do [ -e "$f" ] && set -- "$@" "$f"; done; \
@@ -9,7 +9,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs --mount=type=bind,so
     dpkg --configure -a && bad= && for d in "$@"; do p=$(dpkg-deb -f "$d" Package) v=$(dpkg-deb -f "$d" Version); \
       case "$(dpkg-query -W -f='${Version} ${db:Status-Abbrev}' "$p" 2>/dev/null)" in "$v ii"*) ;; *) bad="$bad $p=$v" ;; esac; done && \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; }
-ARG SOURCE_DATE_EPOCH=1796162373
+ARG SOURCE_DATE_EPOCH=1796190598
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 COPY vendored/ruby/ /tmp/ruby/
 RUN cd /tmp/ruby && echo 'd0d3bf3dd8c224a3c3b7ecd816a0f1b2cbcf4f87b5afcbdbe91d3fef177f351a  ruby-3.4.13.tar.gz' | sha256sum -c - && \
@@ -31,7 +31,7 @@ RUN bundle install --local --jobs "$(nproc)" && bundle check && \
     find vendor/bundle \( -name '*.o' -o -name '*.a' -o -name mkmf.log -o -name gem_make.out \) -delete && \
     chmod -R go-w vendor/bundle && \
     bundle check
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
 ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 RAILS_ENV=production BUNDLE_LOCKFILE=Gemfile.lock WEB_CONCURRENCY=2 CANVAS_LMS_STATS_COLLECTION=opt_out PATH=/usr/src/app/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin CANVAS_PINNED_GITHUB_GEMS=skoji/gepub:f0647345b806d993c2e59a84b490fdcb21979dec
 RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     set --; for f in /tmp/debs/*.deb; do [ -e "$f" ] && set -- "$@" "$f"; done; \
@@ -41,7 +41,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; } && \
     rm -rf /var/lib/apt/lists/* \
            /var/log/dpkg.log /var/log/alternatives.log /var/log/apt /var/cache/ldconfig/aux-cache /var/cache/fontconfig
-ARG SOURCE_DATE_EPOCH=1796162373
+ARG SOURCE_DATE_EPOCH=1796190598
 RUN groupadd -g 9999 canvas && useradd -u 9999 -g canvas -s /bin/sh -d /home/canvas -m canvas && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
     sed -ri "s/^([^:]*:[^:]*):[0-9]*:/\1:$((SOURCE_DATE_EPOCH/86400)):/" /etc/shadow && \
@@ -77,7 +77,7 @@ RUN ln -sf /dev/stdout /usr/src/app/log/production.log && ln -sf /dev/stdout /us
     ruby --version | grep -qF 'ruby 3.4.13'
 LABEL org.opencontainers.image.title="Canvas LMS"
 LABEL org.opencontainers.image.description="Canvas LMS built from source on Ubuntu 24.04: non-root Puma web server; the same image runs the delayed_job worker; needs PostgreSQL and Redis"
-LABEL org.opencontainers.image.version="2026-05-20.143-CE-ubuntu24.04-r11"
+LABEL org.opencontainers.image.version="2026-05-20.143-CE-ubuntu24.04-r12"
 LABEL org.opencontainers.image.revision="2e2b4a46d08e32667d4845f7b78e1214250345d3"
 LABEL org.opencontainers.image.licenses="AGPL-3.0-only"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/canvas"
